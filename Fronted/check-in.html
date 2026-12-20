@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Daily Check-in | The Hope</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: "#718773",
+                        forest: "#253D32",
+                        cream: "#F8F8F3",
+                        lavender: "#EAE7F4"
+                    },
+                    fontFamily: {
+                        sans: ["DM Sans", "sans-serif"],
+                        serif: ["DM Serif Display", "serif"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="min-h-screen bg-cream font-sans text-forest">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 border-b border-[#e8e9e0] bg-cream/90 backdrop-blur-lg">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+
+            <a href="index.html" class="flex items-center gap-2.5">
+                <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-forest text-xl text-white">
+                    ✳
+                </span>
+                <span class="text-xl font-bold">
+                    the hope<span class="text-sage">.</span>
+                </span>
+            </a>
+
+            <a href="index.html"
+               class="rounded-full border border-forest/15 px-5 py-2.5 text-sm font-semibold transition hover:bg-forest hover:text-white">
+                ← Back home
+            </a>
+
+        </nav>
+    </header>
+
+
+    <main class="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
+
+        <!-- Heading -->
+        <section class="mb-10 text-center">
+
+            <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E5EBDD] text-2xl">
+                ♡
+            </div>
+
+            <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-sage">
+                A moment for yourself
+            </p>
+
+            <h1 class="font-serif text-4xl sm:text-5xl">
+                How are you feeling?
+            </h1>
+
+            <p class="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#777d73] sm:text-base">
+                There is no right or wrong answer. Be honest with yourself.
+                This is your space to pause and reflect.
+            </p>
+
+        </section>
+
+
+        <!-- Check-in Form -->
+        <form id="checkin-form"
+              class="space-y-7 rounded-[2rem] border border-[#e8e9e0] bg-white p-6 shadow-[0_15px_50px_rgba(37,61,50,0.04)] sm:p-10">
+
+            <!-- Mood -->
+            <fieldset>
+                <legend class="text-lg font-semibold">
+                    1. How has your mood been today?
+                </legend>
+
+                <p class="mt-2 text-sm text-[#858a80]">
+                    Choose the option that feels closest.
+                </p>
+
+                <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
+
+                    <label class="choice-card">
+                        <input type="radio" name="mood" value="great" required>
+                        <span class="choice-content">
+                            <span class="text-3xl">☀</span>
+                            <span class="mt-2 text-sm font-medium">Great</span>
+                        </span>
+                    </label>
+
+                    <label class="choice-card">
+                        <input type="radio" name="mood" value="good">
+                        <span class="choice-content">
+                            <span class="text-3xl">☺</span>
+                            <span class="mt-2 text-sm font-medium">Good</span>
+                        </span>
+                    </label>
+
+                    <label class="choice-card">
+                        <input type="radio" name="mood" value="okay">
+                        <span class="choice-content">
+                            <span class="text-3xl">☁</span>
+                            <span class="mt-2 text-sm font-medium">Okay</span>
+                        </span>
+                    </label>
+
+                    <label class="choice-card">
+                        <input type="radio" name="mood" value="low">
+                        <span class="choice-content">
+                            <span class="text-3xl">☂</span>
+                            <span class="mt-2 text-sm font-medium">Low</span>
+                        </span>
+                    </label>
+
+                    <label class="choice-card">
+                        <input type="radio" name="mood" value="difficult">
+                        <span class="choice-content">
+                            <span class="text-3xl">🌧</span>
+                            <span class="mt-2 text-sm font-medium">Difficult</span>
+                        </span>
+                    </label>
+
+                </div>
+            </fieldset>
+
+
+            <div class="h-px bg-[#edf0e8]"></div>
+
+
+            <!-- Stress -->
+            <fieldset>
+                <legend class="text-lg font-semibold">
+                    2. How stressed do you feel?
+                </legend>
+
+                <p class="mt-2 text-sm text-[#858a80]">
+                    Choose a number from 1 to 5.
+                </p>
+
+                <div class="mt-5 grid grid-cols-5 gap-3">
+
+                    <label class="scale-card">
+                        <input type="radio" name="stress" value="1" required>
+                        <span>1</span>
+                    </label>
+
+                    <label class="scale-card">
+                        <input type="radio" name="stress" value="2">
+                        <span>2</span>
+                    </label>
+
+                    <label class="scale-card">
+                        <input type="radio" name="stress" value="3">
+                        <span>3</span>
+                    </label>
+
+                    <label class="scale-card">
+                        <input type="radio" name="stress" value="4">
+                        <span>4</span>
+                    </label>
+
+                    <label class="scale-card">
+                        <input type="radio" name="stress" value="5">
+                        <span>5</span>
+                    </label>
+
+                </div>
+
+                <div class="mt-2 flex justify-between text-xs text-[#92978e]">
+                    <span>Very calm</span>
+                    <span>Very stressed</span>
+                </div>
+            </fieldset>
+
+
+            <div class="h-px bg-[#edf0e8]"></div>
+
+
+            <!-- Sleep -->
+            <fieldset>
+                <legend class="text-lg font-semibold">
+                    3. How did you sleep last night?
+                </legend>
+
+                <div class="mt-5 grid gap-3 sm:grid-cols-3">
+
+                    <label class="option-card">
+                        <input type="radio" name="sleep" value="good" required>
+                        <span>☀ &nbsp; Slept well</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="sleep" value="average">
+                        <span>☁ &nbsp; It was okay</span>
+                    </label>
+
+                    <label class="option-card">
+                        <input type="radio" name="sleep" value="poor">
+                        <span>☾ &nbsp; Didn't rest well</span>
+                    </label>
+
+                </div>
+            </fieldset>
+
+
+            <div class="h-px bg-[#edf0e8]"></div>
+
+
+            <!-- Feelings -->
+            <fieldset>
+                <legend class="text-lg font-semibold">
+                    4. What's been on your mind?
+                </legend>
+
+                <p class="mt-2 text-sm text-[#858a80]">
+                    Optional — choose anything that resonates with you.
+                </p>
+
+                <div class="mt-5 flex flex-wrap gap-3">
+
+                    <label class="tag-option">
+                        <input type="checkbox" name="feelings" value="work">
+                        <span>Work or studies</span>
+                    </label>
+
+                    <label class="tag-option">
+                        <input type="checkbox" name="feelings" value="relationships">
+                        <span>Relationships</span>
+                    </label>
+
+                    <label class="tag-option">
+                        <input type="checkbox" name="feelings" value="future">
+                        <span>Future worries</span>
+                    </label>
+
+                    <label class="tag-option">
+                        <input type="checkbox" name="feelings" value="loneliness">
+                        <span>Feeling alone</span>
+                    </label>
+
+                    <label class="tag-option">
+                        <input type="checkbox" name="feelings" value="health">
+                        <span>Health or energy</span>
+                    </label>
+
+                    <label class="tag-option">
+                        <input type="checkbox" name="feelings" value="other">
+                        <span>Something else</span>
+                    </label>
+
+                </div>
+            </fieldset>
+
+
+            <!-- Optional note -->
+            <div>
+                <label for="note" class="text-lg font-semibold">
+                    Anything else you'd like to share?
+                </label>
+
+                <p class="mt-2 text-sm text-[#858a80]">
+                    Optional. A few words are enough.
+                </p>
+
+                <textarea id="note"
+                          name="note"
+                          maxlength="500"
+                          rows="3"
+                          placeholder="Today, I've been thinking about..."
+                          class="mt-4 w-full resize-y rounded-2xl border border-[#e5e8df] bg-[#FAFAF7] px-4 py-4 text-sm leading-6 outline-none transition placeholder:text-[#a1a69d] focus:border-sage focus:ring-2 focus:ring-sage/10"></textarea>
+            </div>
+
+
+            <!-- Submit -->
+            <button type="submit"
+                    class="flex w-full items-center justify-center gap-3 rounded-full bg-forest px-6 py-4 text-sm font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:bg-sage">
+                Calculate my wellness score
+                <span>↗</span>
+            </button>
+
+            <p class="text-center text-xs leading-5 text-[#92978e]">
+                This check-in is for reflection and general wellness, not diagnosis.
+            </p>
+
+        </form>
+
+
+        <!-- Wellness Test Result -->
+        <section id="results"
+                 class="mt-10 hidden scroll-mt-28"
+                 aria-live="polite">
+
+            <div class="rounded-[2rem] border border-[#e2e8dc] bg-white p-6 shadow-[0_15px_50px_rgba(37,61,50,0.04)] sm:p-9">
+
+                <!-- Result Heading -->
+                <div class="text-center">
+
+                    <span class="inline-block rounded-full bg-[#EDF3E9] px-4 py-2 text-xs font-bold tracking-[0.15em] text-sage">
+                        YOUR WELLNESS RESULT
+                    </span>
+
+                    <h2 class="mt-5 font-serif text-3xl sm:text-4xl">
+                        Your Test Score
+                    </h2>
+
+                    <p class="mt-3 text-sm leading-6 text-[#858a80]">
+                        A snapshot of how you are feeling today.
+                    </p>
+
+                </div>
+
+
+                <!-- Score Card -->
+                <div class="mt-8 rounded-3xl bg-[#F5F7F1] p-6 text-center sm:p-8">
+
+                    <p class="text-sm font-medium text-[#718075]">
+                        Your Wellness Score
+                    </p>
+
+                    <div class="mt-3 flex items-baseline justify-center gap-2">
+                        <span id="wellness-score"
+                              class="font-serif text-6xl text-forest">
+                            0
+                        </span>
+
+                        <span class="text-lg text-[#858a80]">/ 100</span>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="mx-auto mt-6 h-2.5 w-full max-w-sm overflow-hidden rounded-full bg-[#E1E7DD]">
+
+                        <div id="score-progress"
+                             class="h-full rounded-full bg-sage transition-all duration-700"
+                             style="width: 0%">
+                        </div>
+
+                    </div>
+
+                    <h3 id="score-title"
+                        class="mt-6 text-xl font-semibold text-forest">
+                        Your result
+                    </h3>
+
+                    <p id="score-description"
+                       class="mx-auto mt-2 max-w-md text-sm leading-7 text-[#718075]">
+                        Your result will appear here.
+                    </p>
+
+                </div>
+
+
+                <!-- Assessment Summary -->
+                <div class="mt-6 rounded-3xl border border-[#e8e9e0] p-6">
+
+                    <h3 class="text-lg font-semibold">
+                        Your Check-in Summary
+                    </h3>
+
+                    <p class="mt-2 text-sm text-[#858a80]">
+                        Here are the answers you shared.
+                    </p>
+
+                    <div class="mt-5 space-y-4">
+
+                        <div class="flex items-center justify-between gap-4 border-b border-[#edf0e8] pb-4">
+                            <span class="text-sm text-[#858a80]">
+                                Current mood
+                            </span>
+
+                            <span id="result-mood"
+                                  class="text-sm font-semibold capitalize text-forest">
+                                —
+                            </span>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-4 border-b border-[#edf0e8] pb-4">
+                            <span class="text-sm text-[#858a80]">
+                                Stress level
+                            </span>
+
+                            <span id="result-stress"
+                                  class="text-sm font-semibold text-forest">
+                                —
+                            </span>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-4">
+                            <span class="text-sm text-[#858a80]">
+                                Sleep quality
+                            </span>
+
+                            <span id="result-sleep"
+                                  class="text-sm font-semibold capitalize text-forest">
+                                —
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Edit Answers -->
+                <div class="mt-7 text-center">
+
+                    <button id="edit-checkin"
+                            type="button"
+                            class="rounded-full border border-forest/20 px-6 py-3 text-sm font-semibold transition hover:bg-[#F5F7F1]">
+                        Edit my answers
+                    </button>
+
+                </div>
+
+
+                <!-- Disclaimer -->
+                <p class="mt-6 text-center text-xs leading-6 text-[#858a80]">
+                    This score is an informal reflection tool based on your answers.
+                    It is not a validated psychological test, clinical assessment,
+                    or diagnosis.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="mt-12 border-t border-[#e8e9e0] px-6 py-7 text-center text-xs leading-6 text-[#858a80]">
+        The Hope · A supportive space, not a replacement for professional care.
+    </footer>
+
+
+    <script src="check-in.js"></script>
+
+</body>
+</html>
+
