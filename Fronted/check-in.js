@@ -213,6 +213,20 @@ checkinForm.addEventListener("submit", function (event) {
     const score = calculateWellnessScore(data);
 
 
+    // The Hope 2.0: save to mood history so the
+    // dashboard can show charts, streaks, and trends.
+    if (window.HopeAuth) {
+        HopeAuth.saveCheckIn({
+            date: new Date().toISOString(),
+            mood: data.mood,
+            stress: data.stress,
+            sleep: data.sleep,
+            feelings: data.feelings,
+            note: data.note,
+            score
+        });
+    }
+
     // Display result
     displayWellnessResult(data, score);
 

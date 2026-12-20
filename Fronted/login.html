@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In | The Hope</title>
+    <meta name="description" content="Sign in to The Hope to save your daily check-ins and see your mood history.">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: "#718773",
+                        forest: "#253D32",
+                        cream: "#F8F8F3",
+                        lavender: "#EAE7F4",
+                        peach: "#F5E6D9"
+                    },
+                    fontFamily: {
+                        sans: ["DM Sans", "sans-serif"],
+                        serif: ["DM Serif Display", "serif"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-cream font-sans text-forest antialiased">
+
+    <header class="sticky top-0 z-50 border-b border-[#e8e9e0] bg-cream/90 backdrop-blur-lg">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
+            <a href="index.html" class="flex items-center gap-2.5" aria-label="The Hope home">
+                <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-forest text-xl text-white">✳</span>
+                <span class="text-xl font-bold tracking-tight">the hope<span class="text-sage">.</span></span>
+            </a>
+            <div class="hidden items-center gap-8 md:flex">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="check-in.html" class="nav-link">Daily Check-in</a>
+                <a href="companion.html" class="nav-link">AI Companion</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-6 py-16 lg:px-10">
+        <div class="mx-auto max-w-md">
+
+            <div class="mb-8 text-center">
+                <h1 class="font-serif text-4xl leading-tight sm:text-5xl">
+                    Welcome <span class="text-sage">back.</span>
+                </h1>
+                <p class="mt-4 leading-7 text-[#70776d]">
+                    Sign in to save your daily check-ins and watch your mood history grow.
+                </p>
+            </div>
+
+            <!-- Already signed in -->
+            <div id="signed-in-box" class="hidden rounded-[2rem] border border-white/80 bg-white/80 p-8 text-center shadow-[0_24px_70px_rgba(37,61,50,0.08)]">
+                <p class="text-lg">You're signed in as <strong id="signed-in-name"></strong> ♡</p>
+                <a href="dashboard.html" class="mt-6 inline-flex items-center gap-2 rounded-full bg-forest px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-sage">
+                    Go to my dashboard ↗
+                </a>
+                <button id="logout-btn" class="mt-4 block w-full text-sm font-medium text-[#70776d] hover:text-forest">
+                    Sign out
+                </button>
+            </div>
+
+            <!-- Auth card -->
+            <div id="auth-box" class="rounded-[2rem] border border-white/80 bg-white/80 p-8 shadow-[0_24px_70px_rgba(37,61,50,0.08)]">
+
+                <div class="mb-7 grid grid-cols-2 rounded-full bg-[#F3F4EE] p-1.5">
+                    <button id="tab-signin" class="rounded-full bg-forest py-2.5 text-sm font-semibold text-white transition">Sign in</button>
+                    <button id="tab-signup" class="rounded-full py-2.5 text-sm font-semibold text-[#70776d] transition">Create account</button>
+                </div>
+
+                <p id="auth-error" class="mb-5 hidden rounded-2xl bg-[#F9ECEC] px-4 py-3 text-sm leading-6 text-[#8A4B4B]"></p>
+
+                <form id="auth-form" class="space-y-5">
+                    <div id="name-field" class="hidden">
+                        <label for="name" class="mb-2 block text-sm font-semibold">Your name</label>
+                        <input id="name" type="text" autocomplete="name" placeholder="e.g. Ambar"
+                               class="w-full rounded-2xl border border-forest/10 bg-cream px-4 py-3.5 text-sm outline-none transition focus:border-sage">
+                    </div>
+
+                    <div>
+                        <label for="email" class="mb-2 block text-sm font-semibold">Email</label>
+                        <input id="email" type="email" required autocomplete="email" placeholder="you@example.com"
+                               class="w-full rounded-2xl border border-forest/10 bg-cream px-4 py-3.5 text-sm outline-none transition focus:border-sage">
+                    </div>
+
+                    <div>
+                        <label for="password" class="mb-2 block text-sm font-semibold">Password</label>
+                        <input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"
+                               class="w-full rounded-2xl border border-forest/10 bg-cream px-4 py-3.5 text-sm outline-none transition focus:border-sage">
+                    </div>
+
+                    <button id="submit-btn" type="submit"
+                            class="w-full rounded-full bg-forest py-4 text-sm font-semibold text-white transition hover:bg-sage">
+                        Sign in
+                    </button>
+                </form>
+
+                <button id="demo-btn" class="mt-5 w-full rounded-full border border-forest/15 py-3.5 text-sm font-semibold transition hover:bg-white">
+                    Continue with a demo account
+                </button>
+
+                <p class="mt-6 text-center text-xs leading-5 text-[#858a80]">
+                    Demo version — your account is stored only in this browser.
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="auth.js"></script>
+    <script>
+        const tabSignin = document.getElementById("tab-signin");
+        const tabSignup = document.getElementById("tab-signup");
+        const nameField = document.getElementById("name-field");
+        const submitBtn = document.getElementById("submit-btn");
+        const errorBox = document.getElementById("auth-error");
+        let mode = "signin";
+
+        function setMode(next) {
+            mode = next;
+            const isSignup = mode === "signup";
+            nameField.classList.toggle("hidden", !isSignup);
+            document.getElementById("name").required = isSignup;
+            submitBtn.textContent = isSignup ? "Create my account" : "Sign in";
+            tabSignin.className = "rounded-full py-2.5 text-sm font-semibold transition " +
+                (!isSignup ? "bg-forest text-white" : "text-[#70776d]");
+            tabSignup.className = "rounded-full py-2.5 text-sm font-semibold transition " +
+                (isSignup ? "bg-forest text-white" : "text-[#70776d]");
+            errorBox.classList.add("hidden");
+        }
+
+        tabSignin.addEventListener("click", () => setMode("signin"));
+        tabSignup.addEventListener("click", () => setMode("signup"));
+
+        function showError(message) {
+            errorBox.textContent = message;
+            errorBox.classList.remove("hidden");
+        }
+
+        document.getElementById("auth-form").addEventListener("submit", async function (event) {
+            event.preventDefault();
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            try {
+                if (mode === "signup") {
+                    await HopeAuth.signUp(name, email, password);
+                } else {
+                    await HopeAuth.signIn(email, password);
+                }
+                window.location.href = "dashboard.html";
+            } catch (error) {
+                showError(error.message);
+            }
+        });
+
+        document.getElementById("demo-btn").addEventListener("click", async function () {
+            try {
+                await HopeAuth.signIn("demo@thehope.app", "demo123");
+            } catch {
+                await HopeAuth.signUp("Guest", "demo@thehope.app", "demo123");
+            }
+            window.location.href = "dashboard.html";
+        });
+
+        const currentUser = HopeAuth.getCurrentUser();
+        if (currentUser) {
+            document.getElementById("auth-box").classList.add("hidden");
+            document.getElementById("signed-in-box").classList.remove("hidden");
+            document.getElementById("signed-in-name").textContent = currentUser.name;
+        }
+
+        document.getElementById("logout-btn").addEventListener("click", function () {
+            HopeAuth.logout();
+            window.location.reload();
+        });
+    </script>
+</body>
+</html>

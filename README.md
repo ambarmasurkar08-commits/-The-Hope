@@ -1,4 +1,4 @@
-# The Hope 🌿
+# The Hope 2.0 🌿
 
 <p align="center">
   <strong>Your space to feel better.</strong><br>
@@ -16,7 +16,14 @@
 
 ## ✨ Features
 
-- **Daily Check-in** — reflect on how you are feeling each day
+### New in 2.0
+- **Login & Sign Up** — create an account (passwords are SHA-256 hashed) or use the demo account
+- **Mood History Dashboard** — wellness score chart, day streak, average score, and recent check-ins
+- **Smarter AI Companion** — understands topics like stress, anxiety, exams, sleep, and relationships, remembers the conversation, greets you by name, and shares helplines in a crisis
+- **Saved Check-ins** — every daily check-in is saved to your personal mood history
+
+### Core
+- **Daily Check-in** — reflect on how you are feeling each day, with a wellness score out of 100
 - **AI Companion** — a friendly space to talk and feel heard
 - **Wellness Activities** — calming activities to slow down and recharge
 - **Resources** — helpful mental wellness resources
@@ -32,6 +39,8 @@
 | `activities.html` | Wellness activities |
 | `resources.html` | Mental wellness resources |
 | `support.html` | Find support |
+| `login.html` | Sign in / create account |
+| `dashboard.html` | Mood history chart, streak, and stats |
 
 ## 📁 Project Structure
 
@@ -44,6 +53,10 @@ The-Hope/
     ├── activities.html    # Wellness activities
     ├── resources.html     # Resources
     ├── support.html       # Find support
+    ├── login.html         # Sign in / sign up
+    ├── dashboard.html     # Mood history dashboard
+    ├── auth.js            # Authentication + check-in history
+    ├── dashboard.js       # Chart, stats, and streak logic
     ├── style.css          # Stylesheet
     └── *.js               # JavaScript for each page
 ```
