@@ -14,6 +14,12 @@
 
 ---
 
+## 🌐 Live Demo
+
+👉 **[Open The Hope live](https://ambarmasurkar08-commits.github.io/-The-Hope/)**
+
+---
+
 ## ✨ Features
 
 ### New in 2.0
