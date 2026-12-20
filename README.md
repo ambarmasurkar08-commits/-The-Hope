@@ -54,6 +54,27 @@ deployed live using GitHub Pages.
 - **Resources** — helpful mental wellness resources
 - **Find Support** — guidance to reach support when you need it
 
+## 🛠️ Technologies Used
+
+| Technology | Where It's Used | Purpose |
+|---|---|---|
+| **HTML5** | All 8 pages | Page structure and semantic layout |
+| **CSS3** | `style.css` | Custom animations, breathing circle, navigation effects, and responsive styling |
+| **Tailwind CSS** | All pages (CDN) | Utility-first styling for the calm sage/forest/cream design system |
+| **JavaScript (ES6)** | All `*.js` files | Interactive features — check-in scoring, chat logic, dashboard calculations |
+| **Canvas API** | `dashboard.js` | Drawing the mood-history trend chart without any chart library |
+| **localStorage** | `auth.js` | Storing user accounts, login sessions, and per-user check-in history in the browser |
+| **Web Crypto API** | `auth.js` | SHA-256 password hashing so plain-text passwords are never stored |
+| **Google Fonts** | All pages | DM Sans for body text and DM Serif Display for headings |
+| **Git & GitHub** | Repository | Version control and project hosting |
+| **GitHub Pages** | Deployment | Free live hosting of the website |
+
+**Key concepts demonstrated:** DOM manipulation, event handling, form validation,
+client-side authentication, data persistence, data visualization with Canvas,
+sentiment/topic detection in the AI companion, and responsive web design.
+
+---
+
 ## 📄 Pages
 
 | Page | Description |
