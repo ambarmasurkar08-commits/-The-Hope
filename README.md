@@ -20,6 +20,25 @@
 
 ---
 
+## 📖 About the Project
+
+**The Hope** is a mental wellness web application designed to give users a calm,
+judgment-free space to understand and improve their emotional well-being.
+Many people struggle silently with stress, anxiety, and low mood, and often
+don't know where to start. The Hope solves this with small daily steps:
+users check in with their mood, stress, and sleep every day, receive a
+wellness score out of 100, and track their progress over time through a
+personal mood-history dashboard with charts and streaks.
+
+The platform also includes an AI companion that listens and responds with
+supportive, topic-aware guidance, calming wellness activities, curated
+mental-health resources, and clear pathways to professional support —
+including India's Tele-MANAS helpline (14416) for crisis situations.
+
+The project is built with pure HTML, CSS (Tailwind), and JavaScript, with
+user accounts and mood history stored securely in the browser, and is
+deployed live using GitHub Pages.
+
 ## ✨ Features
 
 ### New in 2.0
@@ -77,6 +96,17 @@ The-Hope/
 3. Open `index.html` in your browser.
 
 No installation or build step is needed — it is a pure HTML, CSS, and JavaScript project.
+
+## 📝 Resume Bullet Points
+
+Copy-ready points for a resume or LinkedIn profile:
+
+- Developed **The Hope 2.0**, a mental wellness web application using HTML, CSS (Tailwind), and JavaScript, deployed live on GitHub Pages.
+- Implemented user authentication with sign-up/login and SHA-256 password hashing, plus a one-click demo account.
+- Built a daily mood check-in system that calculates a wellness score (out of 100) from mood, stress, and sleep inputs.
+- Created a personal mood-history dashboard with a Canvas-based trend chart, day streaks, average score, and recent check-in history using localStorage.
+- Developed an AI companion chatbot with topic detection, sentiment awareness, conversation memory, and crisis-response helpline guidance.
+- Designed a responsive, calming UI with 8 pages including wellness activities, resources, and support sections.
 
 ## 👤 Author
 
